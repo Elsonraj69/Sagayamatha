@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sagayamatha Rubber Stamps & Xerox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f1923;
+  --paper: #faf7f2;
+  --blue: #1a3a6b;
+  --gold: #c9880a;
+  --gold-light: #f5e4b8;
+  --red: #8b1a1a;
+  --muted: #6b6460;
+  --rule: #d6cfc4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--blue);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 60px;
+  border-bottom: 3px solid var(--gold);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700;
+  color: #fff; letter-spacing: 0.03em;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+
+.logo-stamp {
+  width: 30px; height: 30px;
+  background: var(--gold);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: white; font-weight: 900;
+  font-family: 'Playfair Display', serif;
+}
+
+.nav-links { display: flex; list-style: none; gap: 2rem; }
+.nav-links a {
+  text-decoration: none; color: #c8d8f0; font-size: 0.88rem;
+  font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* ── HERO ── */
+header {
+  margin-top: 60px;
+  background: var(--blue);
+  min-height: 78vh;
+  display: grid; place-items: center; text-align: center;
+  padding: 4rem 2rem;
+  position: relative; overflow: hidden;
+}
+
+.hero-pattern {
+  position: absolute; inset: 0; opacity: 0.05;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.6) 39px, rgba(255,255,255,0.6) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.6) 39px, rgba(255,255,255,0.6) 40px);
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600;
+  border: 1px solid var(--gold); padding: 0.3rem 1rem; border-radius: 2px;
+  margin-bottom: 1.5rem;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  color: white; line-height: 1.15; max-width: 800px;
+  margin-bottom: 1.2rem;
+}
+
+header h1 em { color: var(--gold); font-style: normal; }
+
+header p {
+  color: #9fb8d8; font-size: 1.05rem;
+  max-width: 560px; margin: 0 auto 2.5rem;
+}
+
+.btn-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block; padding: 0.75rem 2rem;
+  font-weight: 600; font-size: 0.9rem; border-radius: 3px;
+  text-decoration: none; cursor: pointer; border: none;
+  transition: all 0.22s; letter-spacing: 0.03em;
+}
+
+.btn-primary {
+  background: var(--gold); color: #fff;
+}
+.btn-primary:hover { background: #a87009; transform: translateY(-2px); }
+
+.btn-outline {
+  background: transparent; color: white;
+  border: 1.5px solid rgba(255,255,255,0.35);
+}
+.btn-outline:hover { border-color: white; background: rgba(255,255,255,0.07); }
+
+/* ── STRIP ── */
+.trust-strip {
+  background: var(--gold);
+  padding: 0.85rem 2rem;
+  display: flex; gap: 3rem; justify-content: center; align-items: center;
+  flex-wrap: wrap;
+}
+.trust-strip span {
+  color: var(--ink); font-weight: 600; font-size: 0.85rem;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.trust-strip .dot { font-size: 1rem; color: var(--blue); }
+
+/* ── SECTION SHELL ── */
+.section { padding: 5rem 2rem; }
+.container { max-width: 1140px; margin: 0 auto; }
+
+.section-label {
+  font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: 0.6rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  color: var(--blue); line-height: 1.2; margin-bottom: 1rem;
+}
+
+.rule-line {
+  width: 48px; height: 3px; background: var(--gold);
+  margin-bottom: 3rem; border-radius: 2px;
+}
+
+/* ── SERVICES ── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.service-card {
+  background: white; border-radius: 6px;
+  border: 1px solid var(--rule);
+  padding: 2rem 1.8rem;
+  transition: box-shadow 0.25s, transform 0.25s;
+  position: relative; overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--blue);
+}
+
+.service-card.accent::before { background: var(--gold); }
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(15,25,35,0.1);
+}
+
+.card-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem; font-weight: 900; color: var(--rule);
+  line-height: 1; margin-bottom: 1rem;
+}
+.service-card.accent .card-num { color: var(--gold-light); }
+
+.service-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; color: var(--ink); margin-bottom: 0.5rem;
+}
+
+.service-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.2rem; }
+
+.features { list-style: none; }
+.features li {
+  font-size: 0.88rem; color: var(--ink);
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--rule);
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.features li:last-child { border-bottom: none; }
+.check { color: #2a7a45; font-weight: 700; }
+
+/* ── STAMP DESIGNER ── */
+.designer-bg {
+  background: var(--ink);
+}
+
+.designer-title { color: white !important; }
+.designer-label { color: var(--gold) !important; }
+.designer-rule { background: var(--gold); }
+
+.designer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 4rem; align-items: start;
+}
+
+@media (max-width: 720px) {
+  .designer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  nav { padding: 0 1.2rem; }
+  .trust-strip { gap: 1.2rem; }
+}
+
+.controls { display: flex; flex-direction: column; gap: 1.2rem; }
+
+.fg { display: flex; flex-direction: column; gap: 0.4rem; }
+.fg label {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: #9fb8d8;
+}
+.fg input, .fg select, .fg textarea {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+  color: white; border-radius: 4px; font-size: 0.95rem;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.fg input:focus, .fg select:focus { border-color: var(--gold); }
+.fg select option { background: #1a2a3a; color: white; }
+
+.stamp-canvas {
+  background: white; border-radius: 6px;
+  padding: 2.5rem; display: flex; flex-direction: column;
+  align-items: center; gap: 1.5rem;
+}
+
+.stamp-canvas-label {
+  font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600;
+}
+
+.stamp-frame {
+  width: 100%; min-height: 180px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+}
+
+#stamp-preview {
+  border: 3px double #1a3a6b;
+  padding: 1.4rem 2rem; text-align: center;
+  font-family: 'Courier New', monospace;
+  font-weight: bold; text-transform: uppercase;
+  color: #1a3a6b; transition: color 0.3s, border-color 0.3s;
+  max-width: 280px; width: 100%;
+  letter-spacing: 0.06em;
+}
+
+#preview-line1 { font-size: 0.95rem; line-height: 1.4; }
+#preview-line2 { font-size: 0.8rem; margin-top: 5px; opacity: 0.8; }
+
+.stamp-type-badge {
+  font-size: 0.75rem; color: var(--muted); font-weight: 500;
+  display: flex; align-items: center; gap: 0.3rem;
+}
+
+/* ── CONTACT ── */
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1.3fr;
+  gap: 4rem; align-items: start;
+}
+@media (max-width: 720px) { .contact-grid { grid-template-columns: 1fr; } }
+
+.contact-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; color: var(--blue); margin-bottom: 1.2rem;
+}
+
+.contact-info p {
+  font-size: 0.95rem; color: var(--ink);
+  margin-bottom: 1.5rem; line-height: 1.5;
+}
+
+.info-rows { display: flex; flex-direction: column; gap: 1rem; }
+.info-row {
+  display: flex; gap: 1rem; align-items: flex-start;
+}
+.info-icon {
+  width: 38px; height: 38px; background: var(--blue);
+  border-radius: 4px; display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0;
+  color: white; font-size: 0.85rem; font-weight: 700;
+}
+.info-row-text strong { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); display: block; }
+.info-row-text span { font-size: 0.95rem; color: var(--ink); }
+
+.order-form { display: flex; flex-direction: column; gap: 1.1rem; }
+
+.order-form .fg label { color: var(--muted); }
+.order-form input, .order-form textarea {
+  border: 1px solid var(--rule);
+  background: white; color: var(--ink);
+  border-radius: 4px; padding: 0.75rem 0.9rem;
+  font-size: 0.95rem; font-family: 'DM Sans', sans-serif;
+  outline: none; transition: border-color 0.2s;
+}
+.order-form input:focus, .order-form textarea:focus { border-color: var(--blue); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  border-top: 3px solid var(--gold);
+  padding: 2rem;
+  text-align: center;
+}
+footer p { color: #8a9eb5; font-size: 0.88rem; line-height: 1.8; }
+footer strong { color: white; }
+
+/* ── WHATSAPP FLOAT ── */
+.wa-float {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+  display: flex; align-items: center; gap: 0.7rem;
+  background: #25d366; color: white;
+  padding: 0.75rem 1.2rem; border-radius: 50px;
+  text-decoration: none; font-weight: 600; font-size: 0.88rem;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.wa-float:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(37,211,102,0.5); }
+.wa-float svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+/* ── MAP ── */
+.map-wrap { margin-top: 2.5rem; border-radius: 8px; overflow: hidden; border: 1px solid var(--rule); }
+
+/* ── SUCCESS MESSAGE ── */
+.success-message {
+  display: none;
+  background: #d4edda;
+  color: #155724;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  border: 1px solid #c3e6cb;
+}
+.success-message.show {
+  display: block;
+  animation: slideIn 0.3s ease-in;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav role="navigation" aria-label="Main navigation">
+  <div class="logo">
+    <div class="logo-stamp" aria-label="Sagayamatha logo">S</div>
+    Sagayamatha
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#stamp-designer">Stamp Designer</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header id="home" role="banner">
+  <div class="hero-pattern" aria-hidden="true"></div>
+  <div>
+    <div class="hero-eyebrow">Est. 2018, Trichy</div>
+    <h1>Precision Stamps &amp;<br><em>Document Services</em></h1>
+    <p>Your trusted neighbourhood partner for custom rubber stamps, high-speed photocopying, scanning, and professional printing.</p>
+    <div class="btn-row">
+      <a href="#stamp-designer" class="btn btn-primary">Design Your Stamp</a>
+      <a href="#services" class="btn btn-outline">Browse Services</a>
+    </div>
+  </div>
+</header>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip" aria-label="Key features">
+  <span><span class="dot" aria-hidden="true">✦</span> Same-Day Stamps</span>
+  <span><span class="dot" aria-hidden="true">✦</span> Bulk Copy Discounts</span>
+  <span><span class="dot" aria-hidden="true">✦</span> Mon – Sat, 10 AM – 8 PM</span>
+  <span><span class="dot" aria-hidden="true">✦</span> Walk-in &amp; Order Pickup</span>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Services &amp; Products</h2>
+    <div class="rule-line" aria-hidden="true"></div>
+    <div class="services-grid">
+
+      <div class="service-card accent">
+        <div class="card-num" aria-hidden="true">01</div>
+        <h3>Custom Rubber Stamps</h3>
+        <p>Precision-engraved stamps crafted to your exact business or institutional specifications.</p>
+        <ul class="features">
+          <li><span class="check">✓</span> Self-Inking Automatic Stamps</li>
+          <li><span class="check">✓</span> Classic Wooden Handle Stamps</li>
+          <li><span class="check">✓</span> Official Signature &amp; Logo Stamps</li>
+          <li><span class="check">✓</span> Date &amp; Numbering Daters</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="card-num" aria-hidden="true">02</div>
+        <h3>Xerox &amp; Photocopying</h3>
+        <p>High-volume, crisp copy services in standard and custom paper sizes, black &amp; white or colour.</p>
+        <ul class="features">
+          <li><span class="check">✓</span> High-Speed B&amp;W Copying</li>
+          <li><span class="check">✓</span> Vibrant Full-Colour Photocopies</li>
+          <li><span class="check">✓</span> A4, Legal &amp; Ledger Sizes</li>
+          <li><span class="check">✓</span> Bulk Document Discounts</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="card-num" aria-hidden="true">03</div>
+        <h3>Print &amp; Document Care</h3>
+        <p>End-to-end management for digital documents, student projects, and professional certificates.</p>
+        <ul class="features">
+          <li><span class="check">✓</span> High-Resolution Scanning</li>
+          <li><span class="check">✓</span> Email &amp; Pen-drive Prints</li>
+          <li><span class="check">✓</span> Comb &amp; Spiral Binding</li>
+          <li><span class="check">✓</span> Premium Lamination</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STAMP DESIGNER -->
+<section class="section designer-bg" id="stamp-designer">
+  <div class="container">
+    <div class="section-label designer-label">Interactive Tool</div>
+    <h2 class="section-title designer-title">Live Stamp Previewer</h2>
+    <div class="rule-line designer-rule" aria-hidden="true"></div>
+
+    <div class="designer-grid">
+      <div class="controls">
+
+        <div class="fg">
+          <label for="stamp-type">Stamp Mechanism</label>
+          <select id="stamp-type" aria-label="Choose stamp mechanism">
+            <option value="Self-Inking">Premium Self-Inking Base</option>
+            <option value="Wood Handle">Classic Wooden Handle</option>
+            <option value="Pocket">Compact Pocket / Dater Base</option>
+          </select>
+        </div>
+
+        <div class="fg">
+          <label for="stamp-text">Line 1 — Main Text</label>
+          <input type="text" id="stamp-text" value="SAGAYAMATHA STAMPS" maxlength="35" aria-label="Main stamp text">
+        </div>
+
+        <div class="fg">
+          <label for="stamp-text-2">Line 2 — Secondary Text (Optional)</label>
+          <input type="text" id="stamp-text-2" value="VERIFIED &amp; APPROVED" maxlength="35" aria-label="Secondary stamp text">
+        </div>
+
+        <div class="fg">
+          <label for="stamp-color">Ink Colour</label>
+          <select id="stamp-color" aria-label="Choose ink colour">
+            <option value="#1a3a6b">Deep Blue (Trust)</option>
+            <option value="#111111">Jet Black</option>
+            <option value="#8b1a1a">Urgent Red</option>
+            <option value="#1a5c38">Forest Green</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" id="confirm-layout-btn" style="align-self: flex-start;" aria-label="Confirm stamp layout and place order">Confirm Layout &amp; Order</button>
+
+      </div>
+
+      <div class="stamp-canvas">
+        <div class="stamp-canvas-label">Preview</div>
+        <div class="stamp-frame">
+          <div id="stamp-preview">
+            <div id="preview-line1">SAGAYAMATHA STAMPS</div>
+            <div id="preview-line2">VERIFIED &amp; APPROVED</div>
+          </div>
+        </div>
+        <div class="stamp-type-badge">⬡ <span id="type-label">Self-Inking Base</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Contact &amp; Order Placement</h2>
+    <div class="rule-line" aria-hidden="true"></div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Place Your Order Directly</h3>
+        <p>Have bulk documents to copy, stamp text ready, or files to print? Send them ahead or walk into our counter — we'll handle the rest.</p>
+
+        <div class="info-rows">
+          <div class="info-row">
+            <div class="info-icon" aria-hidden="true">✉</div>
+            <div class="info-row-text">
+              <strong>Email</strong>
+              <span><a href="mailto:Sagayamatha19@gmail.com" style="color:var(--ink);text-decoration:none;">Sagayamatha19@gmail.com</a></span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon" style="background:#25d366;" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="white" width="18" height="18" xmlns="http://www.w3.org/2000/svg"><path d="M16 2C8.268 2 2 8.268 2 16c0 2.417.638 4.687 1.754 6.655L2 30l7.558-1.726A13.93 13.93 0 0116 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm6.39 19.963c-.35-.175-2.07-1.02-2.39-1.137-.32-.116-.553-.175-.786.175-.232.35-.902 1.137-1.106 1.37-.203.232-.407.262-.757.087-.35-.175-1.478-.545-2.815-1.737-1.04-.928-1.742-2.074-1.946-2.424-.203-.35-.022-.54.153-.714.157-.157.35-.408.524-.612.175-.203.233-.35.35-.583.116-.232.058-.437-.029-.612-.087-.175-.786-1.894-1.077-2.594-.283-.682-.571-.589-.786-.6l-.67-.011c-.233 0-.612.087-.932.437-.32.35-1.223 1.195-1.223 2.913s1.252 3.38 1.427 3.613c.175.232 2.464 3.763 5.972 5.277.835.36 1.486.575 1.994.736.838.267 1.601.229 2.204.139.672-.1 2.07-.846 2.362-1.663.291-.816.291-1.516.203-1.663-.087-.146-.32-.233-.67-.408z"/></svg>
+            </div>
+            <div class="info-row-text">
+              <strong>Phone / WhatsApp</strong>
+              <span>
+                <a href="https://wa.me/918675640543" target="_blank" rel="noopener noreferrer" style="color:var(--ink);text-decoration:none;border-bottom:1px dashed var(--gold);">+91 86756 40543</a>
+                &nbsp;/&nbsp;
+                <a href="https://wa.me/919994905228" target="_blank" rel="noopener noreferrer" style="color:var(--ink);text-decoration:none;border-bottom:1px dashed var(--gold);">99949 05228</a>
+              </span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon" aria-hidden="true">⊙</div>
+            <div class="info-row-text">
+              <strong>Location</strong>
+              <span>Municipal Office Road, Near Poorvika, Cantonment, Trichy – 620 001</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon" aria-hidden="true">◷</div>
+            <div class="info-row-text">
+              <strong>Hours</strong>
+              <span>Mon – Sat: 10:00 AM – 8:00 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Maps Embed -->
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.8!2d78.6867!3d10.8050!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTDCsDQ4JzE4LjAiTiA3OMKwNDEnMTIuMSJF!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin&q=Municipal+Office+Road,+Cantonment,+Tiruchirappalli,+Tamil+Nadu+620001"
+            width="100%" height="240" style="border:0; display:block;"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Sagayamatha location map">
+          </iframe>
+        </div>
+      </div>
+
+      <form class="order-form" id="order-form" aria-label="Order placement form">
+        <div class="success-message" id="success-message" role="alert">
+          Thank you! Your inquiry has been logged. We will reach out with pricing shortly.
+        </div>
+        <div class="fg">
+          <label for="name">Your Name / Business Name</label>
+          <input type="text" id="name" required placeholder="e.g. Kumar &amp; Co." aria-required="true">
+        </div>
+        <div class="fg">
+          <label for="phone">Phone / WhatsApp Number</label>
+          <input type="tel" id="phone" required placeholder="+91 86756 40543" aria-required="true">
+        </div>
+        <div class="fg">
+          <label for="details">Order Details</label>
+          <textarea id="details" rows="5" required placeholder="Describe your stamp layout, number of photocopies, binding type, or other services needed…" aria-required="true"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Submit Order Request</button>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <p>&copy; 2024 Sagayamatha Rubber Stamps &amp; Xerox. All rights reserved.</p>
+  <p>Municipal Office Road, Cantonment, Trichy – 620 001 | <strong>+91 86756 40543</strong></p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/918675640543" target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Contact us on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M16 2C8.268 2 2 8.268 2 16c0 2.417.638 4.687 1.754 6.655L2 30l7.558-1.726A13.93 13.93 0 0116 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm6.39 19.963c-.35-.175-2.07-1.02-2.39-1.137-.32-.116-.553-.175-.786.175-.232.35-.902 1.137-1.106 1.37-.203.232-.407.262-.757.087-.35-.175-1.478-.545-2.815-1.737-1.04-.928-1.742-2.074-1.946-2.424-.203-.35-.022-.54.153-.714.157-.157.35-.408.524-.612.175-.203.233-.35.35-.583.116-.232.058-.437-.029-.612-.087-.175-.786-1.894-1.077-2.594-.283-.682-.571-.589-.786-.6l-.67-.011c-.233 0-.612.087-.932.437-.32.35-1.223 1.195-1.223 2.913s1.252 3.38 1.427 3.613c.175.232 2.464 3.763 5.972 5.277.835.36 1.486.575 1.994.736.838.267 1.601.229 2.204.139.672-.1 2.07-.846 2.362-1.663.291-.816.291-1.516.203-1.663-.087-.146-.32-.233-.67-.408z"/></svg>
+  WhatsApp
+</a>
+
+<!-- JAVASCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // ── STAMP DESIGNER FUNCTIONALITY ──
+  const stampTypeSelect = document.getElementById('stamp-type');
+  const stampTextInput = document.getElementById('stamp-text');
+  const stampText2Input = document.getElementById('stamp-text-2');
+  const stampColorSelect = document.getElementById('stamp-color');
+  const previewLine1 = document.getElementById('preview-line1');
+  const previewLine2 = document.getElementById('preview-line2');
+  const stampPreview = document.getElementById('stamp-preview');
+  const typeLabel = document.getElementById('type-label');
+  const confirmBtn = document.getElementById('confirm-layout-btn');
+
+  // Update preview when inputs change
+  function updatePreview() {
+    previewLine1.textContent = stampTextInput.value || 'STAMP TEXT';
+    previewLine2.textContent = stampText2Input.value || 'SECONDARY TEXT';
+    stampPreview.style.color = stampColorSelect.value;
+    typeLabel.textContent = stampTypeSelect.options[stampTypeSelect.selectedIndex].text;
+  }
+
+  stampTextInput.addEventListener('input', updatePreview);
+  stampText2Input.addEventListener('input', updatePreview);
+  stampColorSelect.addEventListener('change', updatePreview);
+  stampTypeSelect.addEventListener('change', updatePreview);
+
+  // Confirm layout button
+  confirmBtn.addEventListener('click', function() {
+    const stampData = {
+      type: stampTypeSelect.value,
+      line1: stampTextInput.value,
+      line2: stampText2Input.value,
+      color: stampColorSelect.value
+    };
+    const message = `My Stamp Details:\nType: ${stampData.type}\nLine 1: ${stampData.line1}\nLine 2: ${stampData.line2}\nInk Colour: ${stampData.color}`;
+    const encodedMessage = encodeURIComponent(message);
+    window.open(`https://wa.me/918675640543?text=${encodedMessage}`, '_blank');
+  });
+
+  // ── ORDER FORM HANDLING ──
+  const orderForm = document.getElementById('order-form');
+  const successMessage = document.getElementById('success-message');
+
+  orderForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const details = document.getElementById('details').value;
+
+    // Show success message
+    successMessage.classList.add('show');
+    
+    // Clear form
+    orderForm.reset();
+    
+    // Hide success message after 5 seconds
+    setTimeout(() => {
+      successMessage.classList.remove('show');
+    }, 5000);
+
+    // Optional: Send data to WhatsApp
+    const orderMessage = `New Order Request:\n\nName: ${name}\nPhone: ${phone}\n\nDetails:\n${details}`;
+    const encodedOrderMessage = encodeURIComponent(orderMessage);
+    console.log('Order submitted:', { name, phone, details });
+  });
+});
+</script>
+
+</body>
+</html>
